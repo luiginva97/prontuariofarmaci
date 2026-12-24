@@ -474,7 +474,7 @@ function ap(root,force){
  [].forEach.call(root.querySelectorAll("[placeholder]"),function(el){if(el.__po===undefined)el.__po=el.getAttribute("placeholder");var t=tr(el.__po);if(el.getAttribute("placeholder")!==t)el.setAttribute("placeholder",t)});[].forEach.call(root.querySelectorAll("[aria-label],[title]"),function(el){["aria-label","title"].forEach(function(a){if(!el.hasAttribute(a))return;var p=a==="aria-label"?"__aria":"__title";if(el[p]===undefined)el[p]=el.getAttribute(a);var t=tr(el[p]);if(el.getAttribute(a)!==t)el.setAttribute(a,t)})})}
 var busy=false,obs=new MutationObserver(function(){if(busy||LANG=="it")return;busy=true;ap(document.body,false);obs.takeRecords();busy=false});
 obs.observe(document.body,{childList:true,subtree:true,characterData:true});
-function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(x){}document.documentElement.lang=l;document.getElementById("cb").hidden=(l=="it");busy=true;ap(document.body,true);obs.takeRecords();busy=false;document.title=tl("Prontuario farmaci");document.getElementById("lang").value=l}
+function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(x){}document.documentElement.lang=l;busy=true;ap(document.body,true);obs.takeRecords();busy=false;document.title=tl("Prontuario farmaci");document.getElementById("lang").value=l}
 (function(){var sel=document.getElementById("lang");sel.innerHTML=Object.keys(LANGS).map(function(k){return '<option value="'+k+'">'+LANGS[k]+'</option>'}).join("");sel.onchange=function(){setLang(this.value)};var l="it";try{l=localStorage.getItem("lang")||""}catch(x){}if(!LANGS[l]){l=((navigator.language||"it").slice(0,2));if(!LANGS[l])l="it"}if(l!="it")setLang(l);else sel.value="it"})();
 
 window.addEventListener('hashchange',hs);hs();
