@@ -478,7 +478,7 @@ function ap(root,force){
  var w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){var p=n.parentNode&&n.parentNode.nodeName;return p=="SCRIPT"||p=="STYLE"?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT}}),n,L=[];
  while(n=w.nextNode())L.push(n);
  L.forEach(function(n){var v=n.nodeValue;if(n.__t!==undefined&&v===n.__t){if(!force)return;v=n.__o}else n.__o=v;var t=tr(v);if(t!==v){n.__t=t;n.nodeValue=t}else{n.__t=undefined;if(n.nodeValue!==v)n.nodeValue=v}});
- [].forEach.call(root.querySelectorAll("[placeholder]"),function(el){if(el.__po===undefined)el.__po=el.getAttribute("placeholder");var t=tr(el.__po);if(el.getAttribute("placeholder")!==t)el.setAttribute("placeholder",t)})}
+ [].forEach.call(root.querySelectorAll("[placeholder]"),function(el){if(el.__po===undefined)el.__po=el.getAttribute("placeholder");var t=tr(el.__po);if(el.getAttribute("placeholder")!==t)el.setAttribute("placeholder",t)});[].forEach.call(root.querySelectorAll("[aria-label],[title]"),function(el){["aria-label","title"].forEach(function(a){if(!el.hasAttribute(a))return;var p=a==="aria-label"?"__aria":"__title";if(el[p]===undefined)el[p]=el.getAttribute(a);var t=tr(el[p]);if(el.getAttribute(a)!==t)el.setAttribute(a,t)})})}
 var busy=false,obs=new MutationObserver(function(){if(busy||LANG=="it")return;busy=true;ap(document.body,false);obs.takeRecords();busy=false});
 obs.observe(document.body,{childList:true,subtree:true,characterData:true});
 function setLang(l){LANG=l;try{localStorage.setItem("lang",l)}catch(x){}document.documentElement.lang=l;document.getElementById("cb").hidden=(l=="it");busy=true;ap(document.body,true);obs.takeRecords();busy=false;document.title=tl("Prontuario farmaci");document.getElementById("lang").value=l}
